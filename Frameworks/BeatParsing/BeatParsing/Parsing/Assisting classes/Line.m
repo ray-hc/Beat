@@ -804,6 +804,13 @@
 
 #pragma mark - Scene number lookup
 
+/// Range of the forced scene number (`#12A#`). Only headings have one.
+/// - note: The range is only re-parsed while the line is a heading. A line can stop being a heading (or its object can be reused for other content while editing), and the old range must not carry over: the editor would hide those characters as scene number markup.
+- (NSRange)sceneNumberRange
+{
+    return (self.type == heading) ? _sceneNumberRange : NSMakeRange(0, 0);
+}
+
 - (void)parseSceneNumber
 {
     NSUInteger length = self.string.length;
